@@ -39,7 +39,14 @@ public static class DirectControl
             return false;
         }
 
-        TargetSettlement(target);
+        if (!target.IsHideout)
+        {
+            TargetSettlement(target);
+        }
+        else
+        {
+            FollowMainParty();
+        }
 
         return true;
     }
